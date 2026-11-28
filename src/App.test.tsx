@@ -59,8 +59,10 @@ describe("savings dashboard", () => {
 
   it("makes a new category available when editing an earlier month", async () => {
     const user = userEvent.setup();
-    const { repository } = memoryFiles();
+    const { repository } = memoryFiles(sampleData());
     render(<App repository={repository} />);
+    await user.click(screen.getByRole("button", { name: "Open JSON" }));
+    await screen.findByText("Opened savings.json.");
     await user.click(
       screen.getByRole("button", { name: "Add savings source" }),
     );

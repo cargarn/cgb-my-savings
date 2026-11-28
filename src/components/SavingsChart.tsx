@@ -9,15 +9,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import {
-  actualTotal,
-  money,
-  monthLabel,
-  SOURCE_COLORS,
-  type SavingsData,
-} from "../model";
+import { money, SOURCE_COLORS, type SavingsData } from "../model";
 import Icon from "./Icon";
 import { LOCALES, translator, type Language } from "../i18n";
+import { buildChartRows } from "./chartData";
 
 export default function SavingsChart({
   data,
@@ -33,24 +28,7 @@ export default function SavingsChart({
   const sources = data.sources.filter(
     (source) => !filtered || source.id === sourceId,
   );
-  const rows = data.snapshots.map((snapshot) => {
-    const complete = actualTotal(data, snapshot) !== null;
-    const row: Record<string, string | number | null> = {
-      month: monthLabel(snapshot.month, true, language),
-      predicted:
-        filtered || snapshot.predicted === null
-          ? null
-          : snapshot.predicted / 100,
-    };
-    for (const source of sources) {
-      const available = filtered || complete;
-      row[`balance-${source.id}`] =
-        available && Object.hasOwn(snapshot.balances, source.id)
-          ? snapshot.balances[source.id] / 100
-          : null;
-    }
-    return row;
-  });
+  const rows = buildChartRows(data, sourceId, language);
 
   return (
     <div className="chart-container">
