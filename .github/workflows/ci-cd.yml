@@ -1,8 +1,8 @@
 name: Test and Deploy to Vercel
-# Trigger this workflow on every push or pull request
 on:
   push:
-  pull_request:
+    tags:        
+      - '*'  
 
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
